@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Juniormuak</title>
+
+<style>
+body{
+  margin:0;
+  width:100vw;
+  height:100vh;
+  background:#c82d2d;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  font-family:sans-serif;
+  transition:background 1s ease;
+}
+
+/* Corazón inicial */
+#start{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  background:#fff6e2;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:70px;
+  color:#c82d2d;
+  cursor:pointer;
+  box-shadow:0 0 30px rgba(0,0,0,.3);
+  animation:pulse 1.4s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+}
+
+/* Contenedor */
+#stage{
+  display:none;
+  width:100%;
+  height:100%;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  background:#eadcc7;
+}
+
+/* Imágenes */
+.photo{
+  max-width:60%;
+  max-height:80%;
+  border-radius:20px;
+  cursor:pointer;
+  transition:transform .5s ease, opacity .5s ease;
+  z-index:5;
+}
+
+.final{
+  max-width:50%;
+  max-height:80%;
+  border-radius:25px;
+  box-shadow:0 0 40px rgba(0,0,0,.4);
+  z-index:5;
+}
+
+/* Corazones */
+.heart{
+  position:absolute;
+  top:-40px;
+  color:#c82d2d;
+  opacity:.7;
+  animation:fall 10s linear forwards;
+  z-index:1;
+}
+
+@keyframes fall{
+  from{transform:translateY(-40px)}
+  to{transform:translateY(120vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">❤</div>
+<div id="stage"></div>
+
+<script>
+let index = 0;
+
+/* 
+  1–6 → del primer HTML
+  7–8 → SOLO antepenúltima y última del segundo
+*/
+const slides = [
+ "https://media.discordapp.net/attachments/1341151318861152370/1472154192033611828/Tarjeta_de_San_Valentin_Ilustracion_Rojo_.png?ex=699189ee&is=6990386e&hm=27c4f31293734d3ffd70d2a82251f78a5675a2f3ef642537ad567814d6066208&=&format=webp&quality=lossless&width=778&height=552",
+ "https://media.discordapp.net/attachments/1341151318861152370/1472154191676833845/Tarjeta_de_San_Valentin_Ilustracion_Rojo_1.png?ex=699189ee&is=6990386e&hm=bc982b8c449b1a3026d4993e1849c4c386cadf810ae90671603f80f60dfc4ea7&=&format=webp&quality=lossless&width=778&height=552",
+ "https://media.discordapp.net/attachments/1341151318861152370/1472154191207203039/Tarjeta_de_San_Valentin_Ilustracion_Rojo_2.png?ex=699189ee&is=6990386e&hm=1f0ab3dc6c89680ff9d907355c03e608d96ef64613615bc5c749adf35a021c81&=&format=webp&quality=lossless&width=778&height=552",
+ "https://media.discordapp.net/attachments/1341151318861152370/1472154190737309779/Tarjeta_de_San_Valentin_Ilustracion_Rojo_3.png?ex=699189ee&is=6990386e&hm=6ee9679599e50a2fad7c801f2c595a00273c99b4b9a4bfbe494ab5cb98718488&=&format=webp&quality=lossless&width=778&height=552",
+ "https://media.discordapp.net/attachments/1341151318861152370/1472154190326272091/Tarjeta_de_San_Valentin_Ilustracion_Rojo_4.png?ex=699189ee&is=6990386e&hm=674ffe24b6cd8d7cef38dc3d6e3852892b3acf9cec6cba3b9ef64baad61fb3c4&=&format=webp&quality=lossless&width=778&height=552",
+ "https://media.discordapp.net/attachments/1341151318861152370/1472154190007762966/Tarjeta_de_San_Valentin_Ilustracion_Rojo_5.png?ex=699189ee&is=6990386e&hm=2d6302ddb9103447f4eacd9c3fd7388fd261a2a6ce0f28b06c9962455c44c10d&=&format=webp&quality=lossless&width=778&height=552",
+
+ /* antepenúltima del segundo */
+ "https://media.discordapp.net/attachments/1341151318861152370/1472154189495795893/Tarjeta_de_San_Valentin_Ilustracion_Rojo_6.png?ex=699189ee&is=6990386e&hm=1bb4fcd92aa95248e99a8c82b0caf0128e815fbfe574c4fbc10ff5721837ae04&=&format=webp&quality=lossless&width=778&height=552",
+];
+
+const finalImage = "https://cdn.discordapp.com/attachments/1341151318861152370/1472123170717827195/256_sin_titulo_20260214003552.png?ex=69916d0a&is=69901b8a&hm=43aeb525982d97bc56ef860bd8a0aec8994ecd59c9a84392b6540d8d33120769&";
+
+document.getElementById("start").onclick = ()=>{
+  document.getElementById("start").style.display="none";
+  document.getElementById("stage").style.display="flex";
+  showSlide();
+};
+
+function showSlide(){
+  const stage = document.getElementById("stage");
+
+  if(index >= slides.length){
+    document.body.style.background = "#c82d2d";
+    stage.style.background = "#c82d2d";
+    stage.innerHTML = `<img src="${finalImage}" class="final">`;
+    rainSideHearts(30);
+    return;
+  }
+
+  if(index === slides.length - 1){
+    document.body.style.background = "#fff6e2";
+    stage.style.background = "#fff6e2";
+    stage.innerHTML = `<img src="${slides[index]}" class="photo">`;
+    rainCircleHearts();
+    return;
+  }
+
+  document.body.style.background = "#fff6e2";
+  stage.style.background = "#fff6e2";
+  stage.innerHTML = `<img src="${slides[index]}" class="photo" id="img">`;
+  rainHearts(20);
+
+  document.getElementById("img").onclick = ()=>{
+    index++;
+    showSlide();
+  };
+}
+
+function rainHearts(n){
+  for(let i=0;i<n;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText="❤";
+    h.style.left=Math.random()*100+"%";
+    h.style.fontSize=12+Math.random()*20+"px";
+    h.style.animationDuration=6+Math.random()*8+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),14000);
+  }
+}
+
+function rainSideHearts(n){
+  for(let i=0;i<n;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText="❤";
+
+    if(Math.random()<0.5){
+      h.style.left = Math.random()*12 + "%";
+    } else {
+      h.style.left = 88 + Math.random()*12 + "%";
+    }
+
+    h.style.fontSize=14+Math.random()*22+"px";
+    h.style.animationDuration=6+Math.random()*8+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),14000);
+  }
+}
+
+/* Corazones para buscar el correcto */
+function rainCircleHearts(){
+  const total = 22;
+  const hearts ="❤";
+
+  for(let i=0;i<total;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText=hearts[Math.floor(Math.random()*hearts.length)];
+
+    // Aquí es donde cambió: ya no están en círculo, sino esparcidos aleatoriamente
+    h.style.left = Math.random() * 100 + "%";
+    h.style.top = Math.random() * 100 + "%";
+    h.style.fontSize=18+Math.random()*26+"px";
+    h.style.cursor="pointer";
+
+    h.onclick = ()=>{ 
+      index++; 
+      showSlide(); 
+    };
+
+    document.body.appendChild(h);
+  }
+}
+</script>
+
+</body>
+</html>
